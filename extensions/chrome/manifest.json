@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Raptor Browser Integration",
+  "version": "1.0.3",
+  "description": "Send direct downloads to Raptor Download Manager.",
+  "icons": {"128":"logo.png"},
+  "action": {"default_title":"Check Raptor connection"},
+  "permissions": ["downloads", "downloads.ui", "nativeMessaging"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{"matches":["http://*/*","https://*/*"],"js":["selection.js"],"all_frames":true,"run_at":"document_start"}],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAip2jNlXS/PWtVinAXTgmv8uAkjIQZ+bXjY9r8my6nO3HMOuKeVa1nkAOjXLVoEjUWMHhXfPNtID64hNCrhDFzaKRb1t7xXq3GoZomlmqIOQZZHOmDIFdgPiGIq2onQOuEP1+H1AJJU3zpSVq8rCFVNlMfnHvSRiyp7fdabFsfeMCtk3taqrU3NtysWpIkUruNiV8chkmApGWhWdAvUiTX40IoXLIQvxr0Gsfd3ETcwF0OGn+6pJCCLxPxMi8zsXffq7hzIPHBDJnituLwVm1rD2Lao5WNRcadtjKPtagciYoLKhZrxjMNvDgWtSl/SfRTmweley1PxlEv5bkr25YvQIDAQAB"
+}

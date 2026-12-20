@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Raptor Download Manager</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,RAPTOR_LOGO_DATA">
+  <style>/* RAPTOR_STYLES */</style>
+  <script>document.documentElement.style.setProperty('--app-logo', 'url("' + document.querySelector('link[rel="icon"]').href + '")');</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="2.5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 3-.7 2.3-2 .9L5 5.4 3.5 8l1.6 1.7-.1 2.5L3.5 14 5 16.6l2.3-.8 2 .9L10 19h4l.7-2.3 2-.9 2.3.8 1.5-2.6-1.5-1.8v-2.5L20.5 8 19 5.4l-2.3.8-2-.9L14 3z" transform="translate(0 1)"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 7-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 3a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1" transform="translate(0 2)"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h7l5 5v13H6zm7 0v6h5M9 13h6m-6 4h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6" rx="1"/><path d="M12 9v4m-7 4v-4h14v4"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0m-8 0 4-5M4 19h16"/><circle cx="12" cy="17" r="1"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L19 8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 6h18M3 11h12m-12 5h9m3 1h6m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+</svg>
+<div class="shell">
+  <div id="windowBar" class="window-bar" hidden>
+    <div id="windowDrag" class="window-drag"><span class="tiny-logo" aria-hidden="true"></span><span>Raptor Download Manager</span></div>
+    <button type="button" data-frame="minimize" title="Minimize" aria-label="Minimize">−</button>
+    <button type="button" data-frame="maximize" title="Maximize or restore" aria-label="Maximize or restore">□</button>
+    <button type="button" data-frame="close" title="Close to tray" aria-label="Close to tray">×</button>
+  </div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span><span><strong>Raptor</strong><small>Download Manager</small></span></div>
+    <div class="top-actions">
+      <button id="quickPaste" class="btn primary"><svg><use href="#i-add"/></svg><span>Add link</span><kbd>Ctrl+L</kbd></button>
+      <div class="menu-wrap">
+        <button id="moreBtn" class="btn icon" aria-label="More actions" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-dots"/></svg></button>
+        <div id="moreMenu" class="menu" hidden>
+          <button id="bulkPaste"><svg><use href="#i-link"/></svg>Paste multiple links</button>
+          <button id="topFolder"><svg><use href="#i-folder"/></svg>Open download folder</button>
+          <button id="topSettings"><svg><use href="#i-settings"/></svg>Settings</button>
+          <button id="topAbout"><svg><use href="#i-info"/></svg>About Raptor</button>
+          <button id="topQuit"><svg><use href="#i-close"/></svg>Quit Raptor</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <aside id="sidebar" class="sidebar">
+    <div id="sidebarResize" class="resize-grip sidebar-resize" tabindex="0" role="separator" aria-controls="sidebar" aria-orientation="vertical" aria-label="Sidebar width" title="Drag to resize sidebar. Double-click to reset."></div>
+    <div class="side-group">
+      <div class="side-section">LIBRARY</div>
+      <button id="library" class="nav active"><svg><use href="#i-download"/></svg><span>All downloads</span><span id="allCount" class="count">0</span></button>
+      <button id="activityButton" class="nav"><svg><use href="#i-pulse"/></svg><span>Download activity</span></button>
+    </div>
+    <div class="side-group queues">
+      <div class="side-section">DOWNLOAD QUEUES<button class="icon subtle" id="newQueue" title="New queue" aria-label="New queue"><svg><use href="#i-add"/></svg></button></div>
+      <nav id="queueList" aria-label="Download queues"></nav>
+    </div>
+    <div class="side-foot">
+      <button class="nav" id="sideSettings"><svg><use href="#i-settings"/></svg><span>Settings</span></button>
+      <button class="nav" id="sideAbout"><svg><use href="#i-info"/></svg><span>About Raptor</span></button>
+      <div class="studio"><span class="tiny-logo" aria-hidden="true"></span><div><strong>Champ Studio</strong><small id="version">Raptor</small></div></div>
+    </div>
+  </aside>
+  <main id="downloadPage">
+    <div id="warning" class="warning" hidden></div>
+    <section id="downloadOverview" class="overview">
+      <div class="overview-label"><span class="signal"></span> DOWNLOAD WORKSPACE</div>
+      <div class="hero-content">
+        <div><h1 id="heading">All downloads</h1><p id="description">Manage your links, organize queues, and monitor every connection.</p></div>
+        <div id="queueActions" class="action-group" hidden>
+          <button id="startQueue" class="btn primary"></button>
+          <button id="queueOptions" class="btn icon" title="Queue settings" aria-label="Queue settings"><svg><use href="#i-settings"/></svg></button>
+          <button id="renameQueue" class="btn icon" title="Rename queue" aria-label="Rename queue"><svg><use href="#i-queue"/></svg></button>
+          <button id="deleteQueue" class="btn icon" title="Hold for 3 seconds or Ctrl-click to remove queue" aria-label="Hold for 3 seconds or Ctrl-click to remove queue"><svg><use href="#i-trash"/></svg></button>
+        </div>
+      </div>
+      <div class="stats">
+        <div><svg><use href="#i-pulse"/></svg><span><small>ACTIVE</small><strong id="statActive">0</strong></span></div>
+        <div><svg><use href="#i-queue"/></svg><span><small>QUEUED</small><strong id="statQueued">0</strong></span></div>
+        <div><svg><use href="#i-check"/></svg><span><small>COMPLETED</small><strong id="statDone">0</strong></span></div>
+      </div>
+    </section>
+    <div id="overviewResize" class="resize-grip overview-resize" tabindex="0" role="separator" aria-controls="downloadOverview" aria-label="Overview height" title="Drag to resize overview. Double-click to reset."></div>
+    <section class="downloads" aria-label="Downloads">
+      <div class="table-tools">
+        <div class="tabs" aria-label="Download filters">
+          <button data-filter="all" class="chosen">All</button><button data-filter="pending">In progress</button><button data-filter="active">Downloading</button>
+          <button data-filter="completed">Completed</button><button data-filter="failed">Failed</button>
+        </div>
+        <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search downloads" aria-label="Search downloads"></label>
+      </div>
+      <div id="selectionBar" class="selection">
+        <strong id="selectedCount"></strong>
+        <button data-job-action="pause" class="btn small"><svg><use href="#i-pause"/></svg>Pause</button>
+        <button data-job-action="resume" class="btn small"><svg><use href="#i-play"/></svg>Start / Resume</button>
+        <button data-job-action="raise" class="btn small">↑ Raise priority</button>
+        <button data-job-action="lower" class="btn small">↓ Lower priority</button>
+        <button data-job-action="move" class="btn small"><svg><use href="#i-move"/></svg>Move to queue</button>
+        <button data-job-action="adapter" class="btn small"><svg><use href="#i-net"/></svg>Adapter</button>
+        <button data-job-action="openFolder" class="btn small"><svg><use href="#i-folder"/></svg>Folder</button>
+        <button data-job-action="remove" class="btn small danger"><svg><use href="#i-trash"/></svg>Remove</button>
+        <button id="clearFinished" class="btn small" disabled>Clear finished</button>
+      </div>
+      <div class="table-scroll" id="tableScroll">
+        <table aria-label="Download list">
+          <thead><tr><th class="select-col"><input type="checkbox" id="selectAll" aria-label="Select all visible downloads"></th><th>File name</th><th>Status / progress</th><th>Size</th><th>Speed</th><th class="row-control"><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" class="empty">
+          <div class="empty-icon"><svg><use href="#i-download"/></svg></div>
+          <h2 id="emptyTitle">Drop links to get started</h2>
+          <p id="emptyText">Paste links, drag them here, or add a whole batch.</p>
+          <button id="emptyAdd" class="btn"><svg><use href="#i-add"/></svg>Add download</button>
+        </div>
+      </div>
+      <div id="dragOverlay" class="drop-overlay" hidden><div><svg><use href="#i-download"/></svg><strong>Drop download links</strong><span>Add them to your current queue</span></div></div>
+    </section>
+    <section id="transferPanel" class="transfer-panel" aria-labelledby="transferName" hidden>
+      <div id="transferHeightResize" class="resize-grip transfer-height-resize" tabindex="0" role="separator" aria-controls="transferPanel" aria-label="Transfer details height" title="Drag up or down. Double-click to reset."></div>
+      <div id="transferWidthResize" class="resize-grip transfer-width-resize" tabindex="0" role="separator" aria-controls="transferPanel" aria-orientation="vertical" aria-label="Transfer details width" title="Drag left or right. Double-click to reset."></div>
+      <div class="transfer-content">
+      <header class="transfer-head">
+        <span class="file-icon"><svg><use href="#i-file"/></svg></span>
+        <div><div class="dialog-kicker">TRANSFER DETAILS</div><h2 id="transferName"></h2></div>
+        <span id="transferState" class="transfer-status"></span>
+        <button id="transferMove" class="icon subtle" type="button" title="Move to another queue" aria-label="Move to another queue"><svg><use href="#i-move"/></svg></button>
+        <button id="transferAdapter" class="icon subtle" type="button" title="Choose download adapter" aria-label="Choose download adapter"><svg><use href="#i-net"/></svg></button>
+        <button id="closeTransfer" class="icon subtle" type="button" title="Close details" aria-label="Close transfer details"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <dl class="transfer-metrics">
+        <div><dt>Total size</dt><dd id="transferTotal"></dd></div>
+        <div><dt>Downloaded</dt><dd id="transferDone"></dd></div>
+        <div><dt>Speed</dt><dd id="transferSpeed"></dd></div>
+        <div><dt>Time left</dt><dd id="transferETA"></dd></div>
+      </dl>
+      <div class="transfer-progress"><div id="transferMap"></div><div class="transfer-caption"><span id="transferMode"></span><strong id="transferPercent"></strong></div><div class="transfer-caption" id="transferRoute"></div></div>
+      <div class="transfer-source">
+        <span class="transfer-domain"><span>Source</span> <strong id="transferDomain"></strong></span>
+        <label class="transfer-url">Original link <input id="transferURL" readonly spellcheck="false"></label>
+      </div>
+      </div>
+    </section>
+  </main>
+  <main id="activityPage" aria-labelledby="activityHeading" hidden>
+    <section class="overview">
+      <div class="overview-label"><span class="signal"></span> LIBRARY</div>
+      <div class="hero-content activity-header">
+        <div><h1 id="activityHeading">Download activity</h1><p>Review daily download totals and average speeds.</p></div>
+        <label class="field">Date range<select id="activityRange">
+          <option value="7">Last 7 days</option><option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option><option value="365">Last 365 days</option>
+        </select></label>
+      </div>
+    </section>
+    <div id="activityContent" class="activity-content"></div>
+  </main>
+  <footer class="statusbar">
+    <button id="networkBtn" class="status-button"><svg><use href="#i-net"/></svg><strong>Connections</strong></button>
+    <div id="adapters" class="adapter-strip"></div>
+    <div class="status-right">
+      <span id="diskStatus" class="live-speed" title="Disk usage"></span>
+      <span class="live-speed"><svg><use href="#i-download"/></svg><strong id="liveSpeed">0 B/s</strong></span>
+      <button id="speedBtn" class="status-button"><svg><use href="#i-speed"/></svg><strong id="speedLimit">Unlimited</strong><svg class="small-icon"><use href="#i-down"/></svg></button>
+    </div>
+  </footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <form id="dialogForm">
+    <div class="dialog-head"><div><div id="dialogKicker" class="dialog-kicker">RAPTOR</div><h2 id="dialogTitle"></h2></div><button id="dialogClose" class="icon subtle" type="button" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button></div>
+    <div id="dialogBody" class="dialog-body"></div>
+    <div id="dialogError" class="dialog-error" role="alert" hidden></div>
+    <div id="dialogFoot" class="dialog-foot"><button id="dialogCancel" type="button" class="btn">Cancel</button><button id="dialogSubmit" type="submit" class="btn primary">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>/* RAPTOR_SCRIPT */</script>
+</body>
+</html>
